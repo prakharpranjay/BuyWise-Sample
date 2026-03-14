@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyWise – Price Comparison</title>
+  <link rel="stylesheet" href="buywise-style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="bw-header">
+    <div class="bw-container bw-header-inner">
+      <div class="bw-logo">
+        <span class="bw-logo-icon">₿</span>
+        <span class="bw-logo-text">BuyWise</span>
+      </div>
+      <nav class="bw-nav">
+        <a href="#explore">Explore</a>
+        <a href="#compare">Compare</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bw-main">
+    <section class="bw-hero" id="explore">
+      <div class="bw-container bw-hero-inner">
+        <div class="bw-hero-copy">
+          <h1>Find the smartest deal in seconds.</h1>
+          <p>BuyWise compares prices from multiple stores, highlights the best offer and lets you inspect product details side‑by‑side.</p>
+          <div class="bw-search-bar">
+            <input id="searchInput" type="text" placeholder="Search for a product (e.g. iPhone, headphones, TV)..." />
+            <button id="searchButton">Search</button>
+          </div>
+          <div class="bw-quick-filters">
+            <button class="bw-chip" data-category="all">All</button>
+            <button class="bw-chip" data-category="Electronics">Electronics</button>
+            <button class="bw-chip" data-category="Home">Home</button>
+            <button class="bw-chip" data-category="Gaming">Gaming</button>
+          </div>
+        </div>
+        <div class="bw-hero-panel">
+          <div class="bw-highlight-card" id="bestDealCard">
+            <h2>Best deal</h2>
+            <p class="bw-placeholder">Use the search bar to find the best offer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bw-section" id="compare">
+      <div class="bw-container">
+        <div class="bw-section-header">
+          <h2>Offers</h2>
+          <div class="bw-section-actions">
+            <label>
+              Sort by:
+              <select id="sortSelect">
+                <option value="price-asc">Lowest price</option>
+                <option value="price-desc">Highest price</option>
+                <option value="rating-desc">Best rating</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="bw-layout">
+          <div class="bw-offers" id="offersList">
+            <!-- Offers inserted by JS -->
+          </div>
+
+          <aside class="bw-compare" aria-label="Compare products">
+            <h3>Compare products</h3>
+            <p class="bw-compare-placeholder" id="comparePlaceholder">Select up to 3 items to compare.</p>
+            <div id="compareGrid" class="bw-compare-grid">
+              <!-- Comparison cards inserted by JS -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="bw-section bw-section-alt" id="how-it-works">
+      <div class="bw-container bw-grid-two">
+        <div>
+          <h2>Under the hood (DOM parser demo)</h2>
+          <p>
+            In a real BuyWise backend, we would fetch product HTML from partner sites and parse it into structured data.
+            To mimic that on the frontend, we use the browser’s <code>DOMParser</code> API to parse a small HTML snippet
+            and turn it into JavaScript objects you can interact with.
+          </p>
+        </div>
+        <div>
+          <pre class="bw-code-snippet" id="domParserSnippet"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bw-footer">
+    <div class="bw-container">
+      <span>BuyWise Price Comparison – demo frontend</span>
+    </div>
+  </footer>
+
+  <script src="buywise-app.js"></script>
+</body>
+</html>
